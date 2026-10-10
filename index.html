@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap demo</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container text-center">
+      <h1 class="mt-4 display-6 fw-bold text-white">
+        Weather Forecast Application
+      </h1>
+      <p class="text-white fst-italic fw-semibold">
+        Your direct line to the sky
+      </p>
+
+      <div class="weather-container mx-auto shadow col-md-8">
+        <div class="input-group mb-3">
+          <input
+            type="text"
+            id="input-box"
+            class="form-control"
+            placeholder="Enter city name"
+            autocomplete="off"
+          />
+          <button id="button" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div id="error-message" class="weather-error d-none" role="alert">
+          <div class="error-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="error-content">
+            <h6>Oops! City Not Found</h6>
+            <p>Please check the city name and try again.</p>
+          </div>
+
+          <button
+            type="button"
+            class="error-close"
+            aria-label="Dismiss error"
+            onclick="
+              document.getElementById('error-message').classList.add('d-none')
+            "
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="weather-body" id="weather-body">
+          <div class="mb-3">
+            <h3 id="city">Bhopal, IN</h3>
+            <p id="date">Monday, 4 Sep 2026</p>
+          </div>
+
+          <div class="mb-3">
+            <h1 id="temp">30°C</h1>
+            <p id="min-max">Min: 30°C | Max: 32°C</p>
+            <p id="weather">Clear</p>
+          </div>
+
+          <div class="row text-center">
+            <div class="col-md-4">
+              <div class="card info-card">
+                <div class="card-body">
+                  <img src="images/icons-humidity.png" alt="" />
+                  <p class="mt-2" id="humidity">41%</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card info-card">
+                <div class="card-body">
+                  <img src="images/icons-wind.png" alt="" />
+                  <p class="mt-2" id="wind">8 m/s</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card info-card">
+                <div class="card-body">
+                  <img src="images/icons-gauge.png" alt="" />
+                  <p class="mt-2" id="pressure">1005 hPa</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="script.js"></script>
+  </body>
+</html>
