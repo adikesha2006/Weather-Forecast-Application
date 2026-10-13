@@ -53,8 +53,10 @@ function showWeatherReport(weather) {
     hTemp.innerHTML = `${Math.round(weather.main.temp)}&deg;C`;
     pMinMax.innerHTML = `${Math.floor(weather.main.temp_min)}&deg;C (min) | ${Math.ceil(weather.main.temp_max)}&deg;C (max)`;
     pWeather.innerText = `${weather.weather[0].main}`;
-    pHumidity.innerText = `${weather.main.humidity}`;
-    pWind.innerText = `${weather.wind.speed} m/s`;
+    pHumidity.innerText = `${weather.main.humidity}%`;
+
+    const windSpeedKmph = (weather.wind.speed * 3.6).toFixed(1);
+    pWind.innerText = `${windSpeedKmph} km/h`;
     pPressure.innerText = `${weather.main.pressure} hPa`;
     updateBackground(weather.weather[0].main);
 }
