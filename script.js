@@ -11,6 +11,7 @@ const hCity = document.getElementById("city");
 
 const divWeatherBody = document.getElementById("weather-body");
 const divErrorMessage = document.getElementById("error-message");
+const divLoadingSpinner = document.getElementById("loading-spinner");
 
 const pDate = document.getElementById("date");
 const pMinMax = document.getElementById("min-max");
@@ -31,19 +32,31 @@ btnWeather.addEventListener("click", async () => {
 
 async function getWeatherReport(city) {
     try {
+        // Show loading state
+        btnWeather.disabled = true;
+        divWeatherBody.classList.add("d-none");
+        divErrorMessage.classList.add("d-none");
+        divLoadingSpinner.classList.remove("d-none");
+
         const response = await fetch(`${weatherApi.baseUrl}?q=${city}&appid=${weatherApi.key}&units=metric`);
         if (!response.ok) {
             throw new Error("City not found!");
         }
+
         const data = await response.json();
         showWeatherReport(data);
         divWeatherBody.classList.remove("d-none");
-        divErrorMessage.classList.add("d-none");
+
     } catch (error) {
         console.log(`Error: ${error}`);
         divWeatherBody.classList.add("d-none");
         divErrorMessage.classList.remove("d-none");
         clearWeatherDisplay();
+
+    } finally {
+        // Hide loading state
+        divLoadingSpinner.classList.add("d-none");
+        btnWeather.disabled = false;
     }
 }
 
@@ -75,13 +88,13 @@ function updateBackground(weatherType) {
     const backgrounds = {
         Clear: "images/clear.jpg",
         Clouds: "images/clouds.jpg",
-        Haze: "images/clouds.jpg",
+        Haze: "images/haze.jpg",
         Rain: "images/rain.jpg",
         Thunderstorm: "images/thunder.jpg",
         Sunny: "images/sunny.jpg",
         Snow: "images/snow.jpg"
     };
-    document.body.style.backgroundImage = `url(${backgrounds[weatherType] || "images/clear.jpg"})`;
+    document.body.style.backgroundImage = `url(${backgrounds[weatherType] || "images/sunny.jpg"})`;
 }
 
 function clearWeatherDisplay() {
